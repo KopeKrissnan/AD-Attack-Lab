@@ -1,0 +1,43 @@
+# Vagrantfile - AD Attack Lab
+# Requires: Vagrant + VirtualBox
+# NOTE: You must supply your own Windows Server / Windows 10 Vagrant boxes
+# or build them with Packer, since Microsoft eval ISOs aren't redistributable.
+
+Vagrant.configure("2") do |config|
+
+  # Isolated internal network - all VMs talk only to each other
+  INTERNAL_NET = "ad_lab_internal"
+
+  config.vm.define "dc01" do |dc|
+    dc.vm.box = "your-org/windows-server-2022"  # replace with your box
+    dc.vm.hostname = "DC01"
+    dc.vm.network "private_network", ip: "192.168.56.10", virtualbox__intnet: INTERNAL_NET
+    dc.vm.provider "virtualbox" do |vb|
+      vb.memory = 4096
+      vb.cpus = 2
+    end
+    dc.vm.provision "shell", path: "../scripts/provision-dc.ps1"
+  end
+
+  config.vm.define "win10client" do |client|
+    client.vm.box = "your-org/windows-10"  # replace with your box
+    client.vm.hostname = "WIN10-CLIENT"
+    client.vm.network "private_network", ip: "192.168.56.11", virtualbox__intnet: INTERNAL_NET
+    client.vm.provider "virtualbox" do |vb|
+      vb.memory = 2048
+      vb.cpus = 2
+    end
+    client.vm.provision "shell", path: "../scripts/provision-client.ps1"
+  end
+
+  config.vm.define "kali" do |kali|
+    kali.vm.box = "kalilinux/rolling"
+    kali.vm.hostname = "KALI-ATTACKER"
+    kali.vm.network "private_network", ip: "192.168.56.12", virtualbox__intnet: INTERNAL_NET
+    kali.vm.provider "virtualbox" do |vb|
+      vb.memory = 4096
+      vb.cpus = 2
+    end
+  end
+
+end

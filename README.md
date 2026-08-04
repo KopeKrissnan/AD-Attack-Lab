@@ -75,4 +75,4 @@ This lab is strictly for education in an isolated, offline environment that you 
 
 ## Author
 
-_Add your name, LinkedIn, and a short blurb here once you start populating results — recruiters check this._
+_Kope Krissnan, kope.krissnan@gmail.com_

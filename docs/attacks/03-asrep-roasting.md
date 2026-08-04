@@ -31,7 +31,7 @@ Result: `svc-legacy`'s password was recovered from the rockyou wordlist, since t
 
 ## Screenshots
 ![AS-REP Roasting Configuration](../../screenshots/SC_07-AS-REP_Roasting.png)
-![AS-REP Roasting hash capture](../../screenshots/SC_10-Finding_AS-REP_acc.png)
+![AS-REP Roasting hash capture](../../screenshots/SC_10-Finding_AS_REP_acc.png)
 ![Cracked password](../../screenshots/SC_11-Cracking_Pass_svg-legacy.png)
 
 ## Impact

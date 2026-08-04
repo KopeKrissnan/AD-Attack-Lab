@@ -30,8 +30,8 @@ john --show --format=krb5tgs kerberoast_hashes.txt
 Result: `svc-sql`'s password was recovered from the rockyou wordlist in seconds, because the lab deliberately used a common/weak password to demonstrate the attack.
 
 ## Screenshots
-![GetUserSPNs hash capture](../../screenshots/08-kerberoast-hash.png)
-![John cracked password](../../screenshots/09-kerberoast-cracked.png)
+![GetUserSPNs hash capture](../../screenshots/SC_06-Kerberoasting.png)
+![John cracked password](../../screenshots/SC_09-Cracked_Password.png)
 
 ## Impact
 An attacker with only a low-privilege domain user account (`alice.jones`) recovered the plaintext password of a service account (`svc-sql`). Depending on what that service account has access to (SQL Server, file shares, additional group memberships), this can be a direct path to further compromise — and it required no interaction with the target account itself, no lockouts triggered, and cracking happens entirely offline.

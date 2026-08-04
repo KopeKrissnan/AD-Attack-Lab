@@ -36,8 +36,8 @@ impacket-GetUserSPNs corp.local/alice.jones:'Hacked123!' -dc-ip 192.168.56.10
 Successful authentication confirms complete control was achieved over `alice.jones`'s account via the abused ACL.
 
 ## Screenshots
-![Retriving_DC_Details_Using_Bloodhound_as_json](../../screenshots/SC_14-BloodHound_Python_json.png)
-![BloodHound graph showing GenericAll edge, helpdesk.tom to alice.jones](../../screenshots/SC_15-BloodHound_Link_Tree.png)
+![Retriving_DC_Details_Using_Bloodhound_as_json](../../screenshots/SC_14-Bloodhound_Python_json.png)
+![BloodHound graph showing GenericAll edge, helpdesk.tom to alice.jones](../../screenshots/SC_15-Bloodhound_Link_Tree.png)
 ![Password reset succeeded via GenericAll abuse](../../screenshots/SC_16-Password_Change.png)
 
 ## Impact
